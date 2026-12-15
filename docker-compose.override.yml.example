@@ -1,0 +1,11 @@
+# Local dev override - use build instead of pull
+# Copy to docker-compose.override.yml (gitignored) for local development only.
+# NEVER commit or deploy this file: Arcane auto-syncs the repo and would
+# redeploy the stack from local builds instead of the GHCR images.
+services:
+  frontend:
+    build: ./frontend
+  backend:
+    build: ./backend
+  worker:
+    build: ./backend

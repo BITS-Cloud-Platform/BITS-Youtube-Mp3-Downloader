@@ -120,6 +120,9 @@ storage/*
 # ─── Docker ──────────────────────────────────────────────────────────────────
 .docker/
 
+# Local dev override (build from source). Never deploy this: server must use GHCR images.
+docker-compose.override.yml
+
 # ─── FFmpeg ──────────────────────────────────────────────────────────────────
 ffmpeg
 ffprobe

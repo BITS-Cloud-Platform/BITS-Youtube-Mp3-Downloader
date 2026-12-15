@@ -111,10 +111,10 @@ DEFAULT_ADMIN_EMAIL=admin@yourdomain.com
 DEFAULT_ADMIN_PASSWORD=change-me-immediately
 ```
 
-Start services:
+Start services (production images from GHCR):
 
 ```bash
-docker compose up -d --build
+docker compose pull && docker compose up -d
 ```
 
 Access:
@@ -122,17 +122,16 @@ Access:
 - App: `http://localhost:3004`
 - API: `http://localhost:3004/api/...`
 
-Build:
+Local development (build from source):
 
 ```bash
-docker compose build
+cp docker-compose.override.yml.example docker-compose.override.yml
+docker compose up -d --build
 ```
 
-Deploy:
-
-```bash
-docker compose pull && docker compose up -d
-```
+`docker-compose.override.yml` is gitignored on purpose: it replaces the GHCR
+images with local builds and must never reach the server, because Arcane
+auto-syncs this repo and would redeploy with local builds.
 
 ---
 
